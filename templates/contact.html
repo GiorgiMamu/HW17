@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>კონტაქტი</h1>
+    <p>დაგვიკავშირდით ნებისმიერი კითხვით</p>
+
+    <h2>საკონტაქტო ინფორმაცია</h2>
+    <div class="cards">
+        {% for contact in contacts %}
+        <div class="card">
+            <h3>{{ contact.type }}</h3>
+            <p>{{ contact.value }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h2>სამუშაო დღეები</h2>
+    <ul>
+        {% for day in ['ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი'] %}
+        <li>{{ day }}: 09:00 - 18:00</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

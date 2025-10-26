@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>ჩვენს შესახებ</h1>
+    <p>ჩვენ ვართ პროფესიონალთა გუნდი</p>
+
+    <h2>ჩვენი გუნდი</h2>
+    {% if team %}
+    <div class="cards">
+        {% for member in team %}
+        <div class="card">
+            <h3>{{ member.name }}</h3>
+            <p>პოზიცია: {{ member.role }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>გუნდის ინფორმაცია მალე დაემატება</p>
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if title %}
+        <title>Shop - {{title}}</title>
+    {% else %}
+        <title>Shop</title>
+    {% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}">მთავარი</a>
+        <a href="{{ url_for('about') }}">ჩვენს შესახებ</a>
+        <a href="{{ url_for('contact') }}">კონტაქტი</a>
+    </nav>
+
+    <main>
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ჩემი საიტი. ყველა უფლება დაცულია.</p>
+    </footer>
+</body>
+</html>

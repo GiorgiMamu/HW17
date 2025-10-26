@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h1>მთავარი გვერდი</h1>
+    <p>მოგესალმებით ჩემს საიტზე!</p>
+
+    <h2>პროდუქტები</h2>
+    <div class="cards">
+        {% for product in products %}
+        <div class="card">
+            <h3>{{ product.name }}</h3>
+            {% if product.price > 1000 %}
+            <p class="price expensive">ფასი: {{ product.price }}₾ (ძვირი)</p>
+            {% else %}
+            <p class="price">ფასი: {{ product.price }}₾</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}
